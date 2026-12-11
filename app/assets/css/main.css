@@ -1,0 +1,963 @@
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  src: url('/fonts/IBMPlexSansArabic-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  src: url('/fonts/IBMPlexSansArabic-Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  /* ============================================================
+     DESIGN SYSTEM: Warm & Human — Volunteer Platform
+     اتجاه بصري: دافئ، إنساني، مشرق (Light theme فقط)
+     ============================================================ */
+
+  /* -----------------------------------------------------------------
+     COLOR PALETTE — لوحة الألوان (قيم دقيقة، لا تقريب)
+     ----------------------------------------------------------------- */
+
+  /* Primary — برتقالي دافئ: الطاقة والعطاء */
+  --color-primary-50:   #FFF7ED;
+  --color-primary-100:  #FFEDD5;
+  --color-primary-200:  #FED7AA;
+  --color-primary-300:  #FDBA74;
+  --color-primary-400:  #FB923C;
+  --color-primary-500:  #F97316;   /* Primary Base — اللون الأساسي */
+  --color-primary-600:  #EA580C;
+  --color-primary-700:  #C2410C;
+  --color-primary-800:  #9A3412;
+  --color-primary-900:  #7C2D12;
+
+  /* Secondary — تيل/أخضر مزرق هادئ: النمو والأثر المجتمعي */
+  --color-secondary-50:  #F0FDFA;
+  --color-secondary-100: #CCFBF1;
+  --color-secondary-200: #99F6E4;
+  --color-secondary-300: #5EEAD4;
+  --color-secondary-400: #2DD4BF;
+  --color-secondary-500:  #14B8A6;
+  --color-secondary-600:  #0D9488;  /* Secondary Base — اللون الثانوي */
+  --color-secondary-700:  #0F766E;
+  --color-secondary-800:  #115E59;
+  --color-secondary-900:  #134E4A;
+
+  /* Neutral Warm — محايدات دافئة (ليست باردة) */
+  --color-neutral-0:    #FFFFFF;
+  --color-neutral-50:   #FAFAF9;    --color-neutral-100:  #F5F5F4;
+  --color-neutral-200:  #E7E5E4;    /* حدود العناصر */
+  --color-neutral-300:  #D6D3D1;
+  --color-neutral-400:  #A8A29E;
+  --color-neutral-500:  #78716C;    /* نص ثانوي */
+  --color-neutral-600:  #57534E;
+  --color-neutral-700:  #44403C;
+  --color-neutral-800:  #292524;    /* نص أساسي — بني غامق دافئ */
+  --color-neutral-900:  #1C1917;
+  --color-neutral-950:  #0C0A09;
+
+  /* Semantic Backgrounds */
+  --color-background:     #FFFBF5;   /* خلفية الصفحة الأساسية — أبيض دافئ/كريمي */
+  --color-surface:        #FFFFFF;    /* خلفية البطاقات */
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-hover:  #FFF8F0;
+
+  /* Semantic Color Roles — أدوار الألوان الدلالية */
+  --color-primary:        var(--color-primary-500);     /* #F97316 */
+  --color-primary-hover:  var(--color-primary-600);     /* #EA580C */
+  --color-primary-active: var(--color-primary-700);     /* #C2410C */
+  --color-primary-light:  var(--color-primary-100);     /* #FFEDD5 */
+  --color-primary-text:   var(--color-neutral-0);       /* أبيض */
+
+  --color-secondary:        var(--color-secondary-600);  /* #0D9488 */
+  --color-secondary-hover:  var(--color-secondary-700);  /* #0F766E */
+  --color-secondary-active: var(--color-secondary-800);  /* #115E59 */
+  --color-secondary-light:  var(--color-secondary-100);  /* #CCFBF1 */
+  --color-secondary-text:   var(--color-neutral-0);      /* أبيض */
+
+  --color-accent: var(--color-primary-600);
+
+  --color-text:           var(--color-neutral-800);    /* #292524 — نص أساسي */
+  --color-text-muted:     var(--color-neutral-500);    /* #78716C — نص ثانوي */
+  --color-text-subtle:    var(--color-neutral-400);    /* #A8A29E */
+  --color-text-inverse:   var(--color-neutral-0);
+
+  --color-border:         var(--color-neutral-200);    /* #E7E5E4 */
+  --color-border-strong:  var(--color-neutral-300);    /* #D6D3D1 */
+  --color-border-focus:   var(--color-primary-500);    /* #F97316 */
+
+  /* Status Colors — ألوان الحالات */
+  --color-success-text:   #166534;    /* #16A34A darker for text */
+  --color-success-bg:     #F0FDF4;    /* خلفية النجاح */
+  --color-success-border: #BBF7D0;    /* حدود النجاح */
+
+  --color-warning-text:   #92400E;    /* #D97706 darker for text */
+  --color-warning-bg:     #FFFBEB;    /* خلفية التحذير */
+  --color-warning-border: #FDE68A;    /* حدود التحذير */
+
+  --color-error-text:     #991B1B;    /* #DC2626 darker for text */
+  --color-error-bg:       #FEF2F2;    /* خلفية الخطر */
+  --color-error-border:   #FECACA;    /* حدود الخطر */
+
+  --color-info-text:      #0F766E;    /* #0D9488 darker for text */
+  --color-info-bg:        #F0FDFA;    /* خلفية المعلومة */
+  --color-info-border:    #99F6E4;    /* حدود المعلومة */
+
+  /* Shadows — ظلال دافئة (ليست زرقاء/باردة) */
+  --shadow-xs:  0 1px 2px rgba(41, 37, 36, 0.04);
+  --shadow-sm:  0 1px 3px rgba(41, 37, 36, 0.06), 0 1px 2px rgba(41, 37, 36, 0.04);
+  --shadow-md:  0 4px 6px rgba(41, 37, 36, 0.05), 0 2px 4px rgba(41, 37, 36, 0.03);
+  --shadow-lg:  0 10px 15px rgba(41, 37, 36, 0.06), 0 4px 6px rgba(41, 37, 36, 0.04);
+  --shadow-xl:  0 20px 25px rgba(41, 37, 36, 0.08), 0 8px 10px rgba(41, 37, 36, 0.05);
+  --shadow-2xl: 0 25px 50px rgba(41, 37, 36, 0.1), 0 12px 24px rgba(41, 37, 36, 0.06);
+
+  --shadow-card:       var(--shadow-md);
+  --shadow-card-hover: var(--shadow-lg);
+  --shadow-elevated:   var(--shadow-xl);
+  --shadow-focus:      0 0 0 3px var(--color-primary-light);
+  --shadow-focus-error: 0 0 0 3px var(--color-error-bg);
+
+  /* Colored shadows for brand moments */
+  --shadow-primary:      0 8px 20px rgba(249, 115, 22, 0.25);
+  --shadow-primary-sm:   0 4px 12px rgba(249, 115, 22, 0.18);
+  --shadow-secondary:    0 8px 20px rgba(13, 148, 136, 0.2);
+  --shadow-accent:       0 8px 20px rgba(34, 197, 94, 0.2);
+
+  /* -----------------------------------------------------------------
+     TYPOGRAPHY — نظام الطباعة العربي
+     ----------------------------------------------------------------- */
+  --font-arabic: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif;
+
+  /* Type Scale — مقياس الأحجام (clamp لل fluid typography) */
+  --text-display:   clamp(2.5rem, 5vw + 1rem, 4rem);      /* 40-64px */
+  --text-h1:        clamp(2rem, 4vw + 0.5rem, 3rem);      /* 32-48px */
+  --text-h2:        clamp(1.5rem, 3vw + 0.25rem, 2.25rem); /* 24-36px */
+  --text-h3:        clamp(1.25rem, 2vw + 0.25rem, 1.75rem); /* 20-28px */
+  --text-h4:        clamp(1.125rem, 1.5vw + 0.25rem, 1.5rem); /* 18-24px */
+  --text-body-lg:   clamp(1.125rem, 1vw + 0.5rem, 1.25rem);  /* 18-20px */
+  --text-body:      clamp(1rem, 0.5vw + 0.5rem, 1.125rem);     /* 16-18px */
+  --text-body-sm:   clamp(0.875rem, 0.25vw + 0.5rem, 1rem);    /* 14-16px */
+  --text-caption:   clamp(0.75rem, 0.25vw + 0.25rem, 0.875rem); /* 12-14px */
+
+  /* Font Weights */
+  --font-weight-regular: 400;
+  --font-weight-medium:  500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:    700;
+
+  /* Line Heights */
+  --leading-tight:   1.2;
+  --leading-snug:    1.35;
+  --leading-normal:  1.6;
+  --leading-relaxed: 1.8;
+
+  /* Letter Spacing */
+  --tracking-tight:  -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.02em;
+
+  /* -----------------------------------------------------------------
+     SPACING SCALE — نظام المسافات (أساس 4px)
+     ----------------------------------------------------------------- */
+  --space-0:   0;
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+  --space-20:  80px;
+  --space-24:  96px;
+
+  /* Component-specific spacing */
+  --space-inset-xs:  var(--space-2);
+  --space-inset-sm:  var(--space-3);
+  --space-inset-md:  var(--space-4);
+  --space-inset-lg:  var(--space-6);
+  --space-inset-xl:  var(--space-8);
+
+  --space-stack-xs:  var(--space-2);
+  --space-stack-sm:  var(--space-3);
+  --space-stack-md:  var(--space-4);
+  --space-stack-lg:  var(--space-6);
+  --space-stack-xl:  var(--space-8);
+  --space-stack-2xl: var(--space-12);
+
+  --space-inline-xs: var(--space-2);
+  --space-inline-sm: var(--space-3);
+  --space-inline-md: var(--space-4);
+  --space-inline-lg: var(--space-6);
+
+  /* -----------------------------------------------------------------
+     BORDER RADIUS — نظام الزوايا
+     ----------------------------------------------------------------- */
+  --radius-none:    0;
+  --radius-xs:      4px;
+  --radius-sm:      6px;
+  --radius-md:      8px;
+  --radius-lg:      12px;
+  --radius-xl:      16px;
+  --radius-2xl:     24px;
+  --radius-full:    9999px;
+
+  --radius-control: var(--radius-md);    /* للأزرار، الحقول */
+  --radius-card:    var(--radius-xl);    /* للبطاقات */
+  --radius-panel:   var(--radius-2xl);   /* للمناطق الكبيرة */
+
+  /* -----------------------------------------------------------------
+     TRANSITIONS — التحولات
+     ----------------------------------------------------------------- */
+  --transition-fast:   120ms ease;
+  --transition-base:   160ms ease;
+  --transition-slow:   240ms ease;
+  --transition-spring: 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* -----------------------------------------------------------------
+     Z-INDEX — طبقات التكديس
+     ----------------------------------------------------------------- */
+  --z-dropdown:   100;
+  --z-sticky:     200;
+  --z-fixed:      300;
+  --z-modal-backdrop: 400;
+  --z-modal:      500;
+  --z-popover:    600;
+  --z-tooltip:    700;
+
+  /* -----------------------------------------------------------------
+     BREAKPOINTS — نقاط التحول
+     ----------------------------------------------------------------- */
+  --bp-sm:  640px;
+  --bp-md:  768px;
+  --bp-lg:  1024px;
+  --bp-xl:  1280px;
+  --bp-2xl: 1536px;
+
+  /* -----------------------------------------------------------------
+     CONTAINER WIDTHS
+     ----------------------------------------------------------------- */
+  --container-sm:  640px;
+  --container-md:  768px;
+  --container-lg:  1024px;
+  --container-xl:  1120px;
+  --container-2xl: 1280px;
+}
+
+/* ============================================================
+   NO DARK MODE BY DEFAULT — الوضع الداكن غير مفعل افتراضياً
+   يمكن إضافته لاحقاً كخيار مستخدم، لكن الثيم الافتراضي فاتح
+   ============================================================ */
+
+/* ============================================================
+   GLOBAL RESET & BASE STYLES
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--color-text);
+  background: var(--color-background);
+  font-family: var(--font-arabic);
+  font-synthesis: weight;
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+  font-weight: var(--font-weight-regular);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#__nuxt {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Typography defaults */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: var(--font-arabic);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text);
+}
+
+h1 { font-size: var(--text-h1); }
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-h3); }
+h4 { font-size: var(--text-h4); }
+
+p {
+  margin: 0 0 var(--space-4);
+  line-height: var(--leading-relaxed);
+}
+
+a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-secondary-hover);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--color-border-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Form elements base */
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--color-border-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+/* Selection */
+::selection {
+  background: var(--color-primary-light);
+  color: var(--color-primary-700);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Scrollbar styling — دافئ */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-neutral-300) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--color-neutral-300);
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neutral-400);
+}
+
+/* ============================================================
+   ACCESSIBILITY UTILITIES
+   ============================================================ */
+
+/* Skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  inset-inline-start: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-control);
+  z-index: var(--z-tooltip);
+  transition: top var(--transition-fast);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+  outline: 3px solid var(--color-border-focus);
+  outline-offset: 3px;
+}
+
+/* Focus visible improvements */
+:focus-visible {
+  outline: 3px solid var(--color-border-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: more) {
+  :root {
+    --color-border: var(--color-neutral-400);
+    --color-border-strong: var(--color-neutral-500);
+    --color-text-muted: var(--color-neutral-600);
+    --color-text-subtle: var(--color-neutral-500);
+  }
+}
+
+/* Visually hidden (for accessibility) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   UTILITY CLASSES — فئات مساعدة مشتركة
+   ============================================================ */
+
+/* Layout */
+.container {
+  width: min(100%, var(--container-xl));
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: var(--space-8);
+  }
+}
+
+.section {
+  padding-block: var(--space-16);
+}
+
+.section-sm {
+  padding-block: var(--space-12);
+}
+
+.section-lg {
+  padding-block: var(--space-20);
+}
+
+/* Flex utilities */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-1 { gap: var(--space-1); }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+.gap-8 { gap: var(--space-8); }
+
+/* Text utilities */
+.text-center { text-align: center; }
+.text-start { text-align: start; }
+.text-end { text-align: end; }
+
+.text-muted { color: var(--color-text-muted); }
+.text-subtle { color: var(--color-text-subtle); }
+.text-primary { color: var(--color-primary); }
+.text-secondary { color: var(--color-secondary); }
+.text-success { color: var(--color-success-text); }
+.text-warning { color: var(--color-warning-text); }
+.text-error { color: var(--color-error-text); }
+
+.font-bold { font-weight: var(--font-weight-bold); }
+.font-semibold { font-weight: var(--font-weight-semibold); }
+.font-medium { font-weight: var(--font-weight-medium); }
+
+.leading-tight { line-height: var(--leading-tight); }
+.leading-snug { line-height: var(--leading-snug); }
+.leading-relaxed { line-height: var(--leading-relaxed); }
+
+/* Display */
+.block { display: block; }
+.inline-flex { display: inline-flex; }
+.hidden { display: none; }
+
+/* Overflow */
+.overflow-hidden { overflow: hidden; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Border radius */
+.rounded-none { border-radius: var(--radius-none); }
+.rounded-xs { border-radius: var(--radius-xs); }
+.rounded-sm { border-radius: var(--radius-sm); }
+.rounded-md { border-radius: var(--radius-md); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-xl { border-radius: var(--radius-xl); }
+.rounded-2xl { border-radius: var(--radius-2xl); }
+.rounded-full { border-radius: var(--radius-full); }
+
+/* Shadows */
+.shadow-xs { box-shadow: var(--shadow-xs); }
+.shadow-sm { box-shadow: var(--shadow-sm); }
+.shadow-md { box-shadow: var(--shadow-md); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+.shadow-xl { box-shadow: var(--shadow-xl); }
+.shadow-card { box-shadow: var(--shadow-card); }
+.shadow-elevated { box-shadow: var(--shadow-elevated); }
+
+/* Transitions */
+.transition-fast { transition: all var(--transition-fast); }
+.transition-base { transition: all var(--transition-base); }
+.transition-slow { transition: all var(--transition-slow); }
+
+/* Focus ring */
+.focus-ring:focus-visible {
+  outline: 3px solid var(--color-border-focus);
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   COMPONENTS — مكوّنات مشتركة (UI-STYLE §3)
+   ============================================================ */
+
+/* ---------- Buttons (§3.1) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--space-12);
+  padding: var(--space-3) var(--space-6);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-hover);
+  box-shadow: var(--shadow-primary-sm);
+}
+
+.btn--primary:active {
+  background: var(--color-primary-active);
+}
+
+.btn--secondary {
+  background: var(--color-secondary);
+  color: var(--color-secondary-text);
+}
+
+.btn--secondary:hover {
+  background: var(--color-secondary-hover);
+  box-shadow: var(--shadow-secondary);
+}
+
+.btn--secondary:active {
+  background: var(--color-secondary-active);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.btn--outline:hover {
+  background: var(--color-primary-light);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.btn--ghost:hover {
+  color: var(--color-primary);
+  background: var(--color-surface-hover);
+}
+
+.btn--danger {
+  background: var(--color-error-text);
+  color: var(--color-neutral-0);
+}
+
+.btn--danger:hover {
+  background: color-mix(in srgb, var(--color-error-text), black 12%);
+  box-shadow: var(--shadow-focus-error);
+}
+
+.btn--danger:active {
+  background: color-mix(in srgb, var(--color-error-text), black 24%);
+}
+
+.btn--danger-text {
+  background: transparent;
+  color: var(--color-error-text);
+}
+
+.btn--danger-text:hover {
+  background: var(--color-error-bg);
+}
+
+.btn--sm {
+  min-height: var(--space-10);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-body-sm);
+}
+
+.btn--lg {
+  min-height: calc(var(--space-12) + var(--space-2));
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--text-body-lg);
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+
+/* ---------- Badges (§3.4) ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.badge--success {
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+  border-color: var(--color-success-border);
+}
+
+.badge--warning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+  border-color: var(--color-warning-border);
+}
+
+.badge--neutral {
+  background: var(--color-neutral-100);
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+}
+
+.badge--error {
+  background: var(--color-error-bg);
+  color: var(--color-error-text);
+  border-color: var(--color-error-border);
+}
+
+.badge--primary {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  border-color: var(--color-primary-300);
+}
+
+.badge-dot {
+  width: var(--space-2);
+  height: var(--space-2);
+  flex: 0 0 auto;
+}
+
+/* ---------- Alerts (§3.5) ---------- */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-inline-start: 4px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.alert--success {
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+  border-color: var(--color-success-border);
+  border-inline-start-color: var(--color-success-text);
+}
+
+.alert--warning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+  border-color: var(--color-warning-border);
+  border-inline-start-color: var(--color-warning-text);
+}
+
+.alert--error {
+  background: var(--color-error-bg);
+  color: var(--color-error-text);
+  border-color: var(--color-error-border);
+  border-inline-start-color: var(--color-error-text);
+}
+
+.alert--info {
+  background: var(--color-info-bg);
+  color: var(--color-info-text);
+  border-color: var(--color-info-border);
+  border-inline-start-color: var(--color-info-text);
+}
+
+.alert-icon {
+  width: var(--space-6);
+  height: var(--space-6);
+  flex: 0 0 auto;
+}
+
+.alert--detailed .alert-icon {
+  width: var(--space-10);
+  height: var(--space-10);
+}
+
+.alert-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.alert-title {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-bold);
+  color: inherit;
+}
+
+.alert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
+/* ---------- Progress Bar (§3.6) ---------- */
+.progress-bar {
+  width: 100%;
+  height: var(--space-2);
+  appearance: none;
+  border: none;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-primary-500) 15%, transparent);
+  direction: rtl;
+}
+
+.progress-bar::-webkit-progress-bar {
+  background: color-mix(in srgb, var(--color-primary-500) 15%, transparent);
+  border-radius: var(--radius-full);
+}
+
+.progress-bar::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  border-radius: var(--radius-full);
+}
+
+.progress-bar::-moz-progress-bar {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  border-radius: var(--radius-full);
+}
+
+/* ---------- Fade transition (Transition name="fade") ---------- */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity var(--transition-base);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* ---------- Spinners (§3.7) ---------- */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--color-primary-light);
+  border-block-start-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+.btn-spinner {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  border: 2px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Field error state (§3.2) ---------- */
+.form-input--error,
+.form-textarea--error {
+  border-color: var(--color-error-text);
+  box-shadow: var(--shadow-focus-error);
+}
+
+/* ---------- Checkmark icon ---------- */
+.checkmark__svg {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+}
+
+/* ---------- Alert entrance ---------- */
+.alert-slide {
+  animation: alert-slide-in var(--transition-base) ease-out;
+}
+
+@keyframes alert-slide-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Copy toast ---------- */
+.copy-toast {
+  position: fixed;
+  bottom: var(--space-6);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-elevated);
+  font-size: var(--text-body-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.copy-toast--success {
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+  border-color: var(--color-success-border);
+}
+
+.copy-toast--error {
+  background: var(--color-error-bg);
+  color: var(--color-error-text);
+  border-color: var(--color-error-border);
+}
+
+.toast-enter-active,
+.toast-leave-active {
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translate(-50%, 8px);
+}
+
+/* ============================================================
+   PRINT STYLES
+   ============================================================ */
+@media print {
+  .site-header,
+  .btn,
+  .filters,
+  .scroll-indicator,
+  .hero-visual,
+  .hero-transition,
+  .copy-toast {
+    display: none !important;
+  }
+
+  .page {
+    padding: 0 !important;
+  }
+
+  .card {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid var(--color-border) !important;
+  }
+}

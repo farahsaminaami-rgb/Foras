@@ -1,0 +1,24 @@
+.nuxt/
+.output/
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+
+# بيانات تشغيل محلية — لا تُنشر أبدًا
+data/*.json
+
+# إعدادات Claude Code المحلية
+.claude/settings.local.json
+
+# ملف تقدم التطوير المحلي
+PROGRESS.md
+
+# مجلد فارغ خاطئ الاسم
+node.modules/
+
+# عام
+.DS_Store
+*.log
